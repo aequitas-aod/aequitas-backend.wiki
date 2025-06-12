@@ -8,6 +8,7 @@ Both must be up and running, and properly configured to interact with each other
 The frontend and backend services are implemented as a JavaScript and Python project, respectively, and their source code is hosted by two different GitHub repositories, namely:
 - [`aequitas-frontend`](https://github.com/aequitas-aod/aequitas-frontend)
 - [`aequitas-backend`](https://github.com/aequitas-aod/aequitas-backend)
+
 Here we explain how to deploy them both, altogether, as a single coherent system which is presented to the user as the Aequitas Experimenter.
 
 ## On-premise vs. On-cloud
@@ -59,12 +60,12 @@ So, put simply, the deployment steps are as simple as the following ones:
 
 5. To turn off the system, just run 
     ```bash
-        docker compose down
+    docker compose down
     ```
 
     this will **not** delete the database and the data therein contained, so the next time you perform step 3 to start the system, the data would still be there.
 
     To tear down the system in such a way that the next startup is completely virgin, you should run
     ```bash
-        docker compose down -v
+    docker compose down -v
     ```
