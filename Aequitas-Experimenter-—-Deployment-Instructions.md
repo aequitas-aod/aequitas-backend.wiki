@@ -56,7 +56,9 @@ So, put simply, the deployment steps are as simple as the following ones:
     docker compose up --pull always -d
     ```
 
-4. that's it. You should now be able to see the Experimenter's UI in your browser, by browsing to the link <http://localhost:3213>
+4. that's it. You should now be able to see the Experimenter's UI in your browser, by browsing to the link <http://localhost:3213>. 
+This would of course only work on a Web browser running the current machine, i.e. the one where Docker Compose was launched.
+To make it work on other browsers too, follow the instructions in the next section.
 
 5. To turn off the system, just run 
     ```bash
@@ -69,3 +71,33 @@ So, put simply, the deployment steps are as simple as the following ones:
     ```bash
     docker compose down -v
     ```
+
+### Assigning the Experimenter with a human-readable URL
+
+1. Choose a target URL, say `http://experimenter.aequitas.yourdomain.eu`
+
+2. Assign that domain name (`experimenter.aequitas.yourdomain.eu`) to the IP of the machine upon which the deployment instructions above are being executed
+
+3. **Before** running `docker compose up ...` (i.e., before step 3 above): 
+    1. Edit the `docker-compose.yml` file in such a way that, in the `frontend` section, the `NEXT_PUBLIC_BACKEND_URL` is assigned to your target URL, e.g.:
+        ```bash
+        # ...
+        frontend:
+          image: aequitaseu/frontend:latest
+          container_name: ${AEQUITAS_FRONTEND_HOST}
+          ports:
+            - "${AEQUITAS_FRONTEND_PORT}:80"
+          environment:
+            NEXT_PUBLIC_BACKEND_URL: http://experimenter.aequitas.yourdomain.eu:${AEQUITAS_BACKEND_PORT}
+          depends_on:
+            backend:
+              condition: service_healthy
+        # ...
+        ```
+
+    2. Edit the `.env` file in such a way that the AEQUITAS_FRONTEND_PORT is set to `80`, e.g.:
+        ```bash
+        # ...
+        AEQUITAS_FRONTEND_PORT=80
+        # ...
+        ```
